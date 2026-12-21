@@ -329,6 +329,16 @@ Using **Render** as an example:
 
 Railway, Fly.io, Azure App Service, and a VPS work the same way: run `npm install`, then `npm start`, with the same environment variables.
 
+Using **Vercel** (serverless) for the backend is also supported. The `backend/api/index.js` entry point exports the Express app, and `backend/vercel.json` sends every request to it:
+
+1. In Vercel, choose **Add New → Project** and import the repository.
+2. Settings:
+   - **Root Directory**: `backend`
+   - **Framework Preset**: Other
+   - Leave the build command empty and the output directory empty.
+3. Add the same environment variables as above (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `FRONTEND_URL`).
+4. Deploy and open `https://<your-backend>.vercel.app/api/health`. It must return `{"status":"ok",...}`.
+
 ### 6.2 Deploy the frontend (Vercel or Netlify)
 
 Using **Vercel** as an example:

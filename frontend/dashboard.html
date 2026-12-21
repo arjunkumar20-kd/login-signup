@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Your Authly dashboard." />
+    <title>Dashboard · Authly</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body class="dash-body">
+    <header class="dash-header">
+      <div class="dash-header-inner">
+        <a class="brand" href="dashboard.html" aria-label="Authly dashboard">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><path d="M12 2.6 5 5.4v6c0 4.4 3 8.4 7 9.5 4-1.1 7-5.1 7-9.5v-6l-7-2.8Z" fill="currentColor" opacity=".22"/><path d="M12 2.6 5 5.4v6c0 4.4 3 8.4 7 9.5 4-1.1 7-5.1 7-9.5v-6l-7-2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 11.8 2.1 2.1 4-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-name">Authly</span>
+        </a>
+
+        <button type="button" class="btn btn--ghost btn--small" id="logout-button">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span class="btn-label">Log out</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="dash-main">
+      <!-- Loading state -->
+      <section id="dashboard-loading" class="card state-card" role="status">
+        <div class="spinner-lg" aria-hidden="true"></div>
+        <h2>Loading your dashboard...</h2>
+        <p>We are checking your session and fetching your profile.</p>
+      </section>
+
+      <!-- Error state -->
+      <section id="dashboard-error" class="card state-card" hidden>
+        <div class="result-icon result-icon--error" aria-hidden="true">!</div>
+        <h2>Could not load your profile</h2>
+        <p id="dashboard-error-message" role="alert">Something went wrong.</p>
+        <button type="button" class="btn btn--primary btn--small" id="retry-button">Try again</button>
+      </section>
+
+      <!-- Profile content -->
+      <div id="dashboard-content" hidden>
+        <section class="welcome-card" aria-labelledby="welcome-title">
+          <div class="welcome-top">
+            <div class="avatar" id="avatar" aria-hidden="true">?</div>
+            <div>
+              <p class="eyebrow">Dashboard</p>
+              <h1 id="welcome-title">Welcome!</h1>
+              <p class="welcome-subtitle" id="welcome-subtitle">You are signed in.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top: 22px" aria-labelledby="profile-heading">
+          <h2 id="profile-heading">Account details</h2>
+          <dl class="detail-list">
+            <div class="detail-row">
+              <dt>Full name</dt>
+              <dd id="profile-name">—</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Email address</dt>
+              <dd id="profile-email">—</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Account created</dt>
+              <dd id="profile-created">—</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="/src/pages/dashboard.js"></script>
+  </body>
+</html>

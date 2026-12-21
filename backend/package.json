@@ -1,0 +1,21 @@
+{
+  "name": "auth-app-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express REST API for the Login & Signup app. Verifies Supabase sessions and returns profile data.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.47.10",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

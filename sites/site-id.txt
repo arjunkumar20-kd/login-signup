@@ -1,0 +1,5 @@
+siteId=7d3f5a1c-9b2e-4c6d-8a41-5f0e2b7c9d13
+name=login-signup-auth
+previewUrl=https://login-signup-auth-sqre62-preview.freebuff.site
+productionUrl=https://login-signup-auth-sqre62.freebuff.site
+manifest=deploy.json
